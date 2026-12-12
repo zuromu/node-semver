@@ -17,6 +17,10 @@ const cases = [
   ['>2 <1', '3', true],
   ['1 || 2 || 3', '>=1.0.0', true],
 
+  // a null branch must not fail the range after an earlier branch matched
+  ['1.0.0 || >2.0.0 <1.0.0', '1.x', true],
+  ['>2.0.0 <1.0.0 || 1.0.0', '1.x', true],
+
   // everything is a subset of *
   ['1.2.3', '*', true],
   ['^1.2.3', '*', true],
