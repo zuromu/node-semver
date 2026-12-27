@@ -55,6 +55,23 @@ test('diff versions test', (t) => {
   t.end()
 })
 
+test('diff with loose option', (t) => {
+  [
+    ['01.2.3', '1.3.0', 'minor'],
+    ['=1.2.3', '1.3.0', 'minor'],
+    ['v1.2.3', '1.2.4', 'patch'],
+  ].forEach((v) => {
+    const version1 = v[0]
+    const version2 = v[1]
+    const wanted = v[2]
+    const found = diff(version1, version2, { loose: true })
+    const cmd = `diff(${version1}, ${version2}, { loose: true })`
+    t.equal(found, wanted, `${cmd} === ${wanted}`)
+  })
+
+  t.end()
+})
+
 test('throws on bad version', (t) => {
   t.throws(() => {
     diff('bad', '1.2.3')
